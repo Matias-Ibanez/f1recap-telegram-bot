@@ -1,18 +1,16 @@
+from dataclasses import dataclass
+
+@dataclass
 class Driver:
-    def __init__(self, driver_name : str, driver_number : int, laps : list[dict]):
-        self.driver_name = driver_name
-        self.driver_number = driver_number
-        self.laps = laps
-
-    def get_driver_number(self):
-        return self.driver_number
-
-    def get_laps(self):
-        return self.laps
-
-    def extract_laps_metric(self, metric: str, include_pit_out : bool = False) -> list[float]:
-        return [
-            float(lap.get(metric)) if lap.get(metric) is not None else 0.0
-            for lap in self.get_laps()
-            if include_pit_out or not lap.get("is_pit_out_lap", False)
-        ]
+    broadcast_name: str
+    country_code: str
+    driver_number: int
+    first_name: str
+    full_name: str
+    headshot_url: str
+    last_name: str
+    meeting_key: int
+    name_acronym: str
+    session_key: int
+    team_colour: str
+    team_name: str
